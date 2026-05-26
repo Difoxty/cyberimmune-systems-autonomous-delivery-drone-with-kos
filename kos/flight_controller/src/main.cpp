@@ -318,8 +318,19 @@ int main(void) {
     //If we get here, the drone is able to arm and start the mission
     //The flight is need to be controlled from now on
 
-    while (true)
-        sleep(1000);
+    setCargoLock(0); //7.2 
 
+    //7.3
+    int32_t MAX_SPEED = 10;
+    float speed;
+
+    while (true){
+        auto res = getSpeed(speed);
+        if (speed > MAX_SPEED) {
+            changeSpeed(MAX_SPEED);
+        }
+
+        sleep(1000);
+    }
     return EXIT_SUCCESS;
 }

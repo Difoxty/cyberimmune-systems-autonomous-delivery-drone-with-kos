@@ -673,6 +673,8 @@ function add_or_update_vehicle_marker(id, lat, lon, alt, azimuth, speed) {
   });
   
   if (!vehicles[id]) {
+    //7.1 (1)
+    id = id + "46";
     let vehicle = new ol.Feature(new ol.geom.Point([lon, lat]));
     vehicle.setId(`uav${id}`);
     vehicle.setStyle(id === active_id ? vehicleStyle : inactiveVehicleStyle);
